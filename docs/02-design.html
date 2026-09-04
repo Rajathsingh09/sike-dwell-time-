@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SIKE Design</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#E9EDF1; --ink:#1B2430; --muted:#5C6B7A; --line:#D5DCE3; --line-strong:#AAB6C2;
+  --brand:#274060; --brand-soft:#DDE6F2; --brand-ink:#FFFFFF;
+  --toe:#1D9E75; --toe-soft:#DDF3EC; --tot:#D85A30; --tot-soft:#FBE7DF;
+  --warn:#BA7517; --warn-soft:#FAEEDA; --danger:#A32D2D; --danger-soft:#FCEBEB; --code-bg:#EEF2F5;
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif; --font-body:"IBM Plex Sans","Segoe UI",Roboto,sans-serif; --font-mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12181F; --surface:#1A222C; --surface-2:#222D39; --ink:#E6EBF0; --muted:#9AA7B5; --line:#2E3A47; --line-strong:#4A5968;
+  --brand:#8FB0E0; --brand-soft:#22354F; --brand-ink:#0F1720;
+  --toe:#5DCAA5; --toe-soft:#0F3A31; --tot:#F0997B; --tot-soft:#4A1B0C;
+  --warn:#EF9F27; --warn-soft:#412402; --danger:#F09595; --danger-soft:#501313; --code-bg:#0F151B;
+}}
+:root[data-theme="dark"]{
+  --bg:#12181F; --surface:#1A222C; --surface-2:#222D39; --ink:#E6EBF0; --muted:#9AA7B5; --line:#2E3A47; --line-strong:#4A5968;
+  --brand:#8FB0E0; --brand-soft:#22354F; --brand-ink:#0F1720;
+  --toe:#5DCAA5; --toe-soft:#0F3A31; --tot:#F0997B; --tot-soft:#4A1B0C;
+  --warn:#EF9F27; --warn-soft:#412402; --danger:#F09595; --danger-soft:#501313; --code-bg:#0F151B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px}
+@media (max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)} .toc{display:none}}
+@media (max-width:640px){.control{grid-template-columns:repeat(2,1fr)}}
+.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li a{display:block;padding:6px 0 6px 14px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;margin-left:-1px}
+.toc li a:hover,.toc li a:focus-visible{color:var(--ink);border-left-color:var(--brand);outline:none}
+.toc .toc-h{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 14px}
+main{min-width:0}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:40px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:600;margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:17px;font-weight:600;margin-top:32px}
+h2 .num,h3 .num{font-family:var(--font-mono);font-weight:500;color:var(--muted);font-size:.8em;margin-right:10px}
+p{max-width:68ch;margin:12px 0}
+.lede{font-size:17px;color:var(--muted);max-width:60ch}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.wordmark{display:inline-flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.wordmark .k{font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.control{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0;border-radius:6px;overflow:hidden}
+.control div{background:var(--surface);padding:12px 14px}
+.control .l{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.control .v{font-weight:500;margin-top:2px}
+.control .v code{font-size:13px}
+code,pre,.mono{font-family:var(--font-mono)}
+code{background:var(--code-bg);padding:1px 6px;border-radius:4px;font-size:.92em}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;margin:16px 0}
+pre code{background:none;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+.tw{overflow-x:auto;margin:16px 0}
+.tw table{margin:0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-strong)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td .mono{font-size:13px}
+figure{margin:24px 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 20px 12px}
+figure svg{display:block;max-width:100%;height:auto;color:var(--ink);font-family:var(--font-body)}
+figcaption{font-size:13px;color:var(--muted);margin-top:12px;max-width:80ch}
+svg text{font-size:12px;fill:currentColor}
+svg .t-h{font-weight:600;font-size:13px}
+svg .t-s{font-size:11px;fill:var(--muted)}
+svg .t-m{font-family:var(--font-mono);font-size:11px}
+svg .box{fill:var(--surface);stroke:currentColor;stroke-width:1}
+svg .box-2{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1}
+svg .cont{fill:none;stroke:var(--line-strong);stroke-width:1;stroke-dasharray:4 4}
+svg .arr{stroke:currentColor;stroke-width:1.2;fill:none}
+svg .arr-b{stroke:var(--brand);stroke-width:1.6;fill:none}
+svg .arr-d{stroke:var(--muted);stroke-width:1.1;fill:none;stroke-dasharray:5 4}
+svg .life{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 4}
+svg .t-b{fill:var(--brand);font-weight:600}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);vertical-align:middle}
+.pill.c{background:var(--toe-soft);color:var(--toe);border-color:transparent}
+.pill.s{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.pill.w{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--swatch)}
+.callout{border-left:3px solid var(--brand);background:var(--surface);padding:12px 16px;margin:16px 0;border-radius:0 6px 6px 0}
+.callout p{margin:4px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+/* phone wireframes */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 24px;margin:24px 0}
+.shot{display:flex;flex-direction:column;gap:10px}
+.shot h4{margin:0;font-family:var(--font-display);font-weight:600;font-size:14px}
+.shot .cap{font-size:12.5px;color:var(--muted);line-height:1.5}
+.phone{width:100%;max-width:270px;aspect-ratio:9/18.5;background:var(--surface);border:2px solid var(--line-strong);border-radius:26px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:9px;font-size:11.5px;line-height:1.35;overflow:hidden;position:relative}
+.sb{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--muted);padding:0 4px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.ph b{font-family:var(--font-display);font-size:15px;font-weight:600}
+.ph small{color:var(--muted);font-size:10.5px}
+.sec{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.card{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface)}
+.card.hi{border-color:var(--toe);background:var(--toe-soft)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.row+.row{margin-top:6px}
+.bcode{font-family:var(--font-mono);font-weight:500;white-space:nowrap}
+.meta{color:var(--muted);font-size:10.5px}
+.timer{font-family:var(--font-mono);font-size:30px;font-weight:500;color:var(--toe);letter-spacing:-.02em;line-height:1;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.btn{display:block;text-align:center;border-radius:9px;padding:9px 10px;font-weight:600;font-size:12px;border:1px solid var(--line-strong);color:var(--ink);background:var(--surface)}
+.btn.p{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn.sm{padding:5px 10px;font-size:11px;border-radius:7px;display:inline-block}
+.btn.off{opacity:.45}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:9.5px;padding:1px 6px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag.tot{background:var(--tot-soft);color:var(--tot)}
+.tag.toe{background:var(--toe-soft);color:var(--toe)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.grey{background:var(--surface-2);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line-strong);border-radius:999px;padding:3px 9px;font-size:10.5px}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.num-big{font-family:var(--font-mono);font-size:34px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.stepper{display:flex;align-items:center;justify-content:center;gap:16px}
+.stepper span{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.tabs{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:7px;font-size:10px;color:var(--muted)}
+.tabs .on{color:var(--brand);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.kpi{background:var(--surface-2);border-radius:7px;padding:5px 6px}
+.kpi .v{font-family:var(--font-mono);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:9px;color:var(--muted)}
+.mini{width:100%;font-size:10px;border-collapse:collapse}
+.mini td,.mini th{padding:3px 4px;border-bottom:1px solid var(--line);font-size:10px}
+.mini th{font-size:9px;letter-spacing:.04em}
+.mini td.n{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.bars div{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:9.5px}
+.bars i{display:block;height:8px;border-radius:2px}
+.bars .toe{background:var(--toe)}
+.bars .tot{background:var(--tot)}
+.bars .z{width:34px;color:var(--muted);font-family:var(--font-mono)}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;text-align:center;font-size:9px;color:var(--muted);line-height:1.2}
+.grid6 b{font-family:var(--font-mono);font-size:11px;color:var(--ink)}
+.grid6 span[style*="--brand"] b,.grid6 span[style*="--warn"] b{color:inherit}
+.grid{width:100%;border-collapse:separate;border-spacing:2px;font-size:8.5px}
+.grid th{font-family:var(--font-mono);font-weight:400;color:var(--muted);font-size:8px;padding:0 1px;text-align:center}
+.grid td{height:15px;border-radius:3px;text-align:center;font-family:var(--font-mono);border:1px dashed var(--line)}
+.grid td.ok{background:var(--surface-2);border:1px solid transparent}
+.grid td.me{background:var(--brand);color:var(--brand-ink);border:1px solid transparent}
+.grid td.pend{border:1px dashed var(--brand);color:var(--brand)}
+.grid td.gap{background:var(--warn-soft);color:var(--warn);border:1px solid transparent}
+.grid td.brk{background:var(--surface-2);color:var(--muted);border:1px solid transparent;font-size:7.5px}
+.sheet-dim{position:absolute;inset:0;background:rgba(10,16,24,.45);border-radius:24px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:22px 22px 24px 24px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--line)}
+.toast{position:absolute;left:14px;right:14px;bottom:44px;background:var(--ink);color:var(--bg);border-radius:9px;padding:7px 10px;font-size:10.5px;display:flex;justify-content:space-between}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.steps li::before{counter-increment:s;content:"M" counter(s);font-family:var(--font-mono);font-weight:500;color:var(--brand);font-size:13px;padding-top:2px}
+.steps b{font-weight:600}
+.steps small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<nav class="toc" aria-label="Sections">
+  <p class="toc-h">Design</p>
+  <ol>
+    <li><a href="#s1">1 · Inputs</a></li>
+    <li><a href="#s2">2 · Architecture</a></li>
+    <li><a href="#s3">3 · Screens</a></li>
+    <li><a href="#s4">4 · Batch journey &amp; data</a></li>
+    <li><a href="#s5">5 · Alerts</a></li>
+    <li><a href="#s6">6 · Metrics</a></li>
+    <li><a href="#s7">7 · Offline &amp; time</a></li>
+    <li><a href="#s8">8 · Security &amp; data</a></li>
+    <li><a href="#s9">9 · End of day</a></li>
+    <li><a href="#s10">10 · Build plan</a></li>
+    <li><a href="#s11">11 · Sign-off</a></li>
+  </ol>
+</nav>
+
+<main>
+<header>
+  <div class="wordmark"><span class="k">Sequence · Inform · Keep time · Engage</span></div>
+  <h1>SIKE — Design Specification</h1>
+  <p class="lede">How the facilitator app is put together: screens, data, alert path, metric maths, and the rules the database enforces. Phase 2 of 5. Everything here derives from <code>01-requirements.md</code> v0.3.</p>
+  <div class="control">
+    <div><div class="l">Document ID</div><div class="v"><code>PFT/PAIR/DES/2026-001</code> <span class="pill">draft</span></div></div>
+    <div><div class="l">Version · Date</div><div class="v">v0.2 · 02 Sep 2026</div></div>
+    <div><div class="l">Status</div><div class="v">For sign-off → Phase 3 build</div></div>
+    <div><div class="l">Site</div><div class="v">PARSEC Whitefield</div></div>
+    <div><div class="l">Owner</div><div class="v">AI &amp; Robotics Lab, Param Foundation</div></div>
+    <div><div class="l">Upstream</div><div class="v">Requirements v0.3 (agreed 02 Sep 2026)</div></div>
+  </div>
+</header>
+
+<h2 id="s1"><span class="num">1</span>Inputs fixed by the requirements</h2>
+<p>These are not re-decided here; the design only has to honour them.</p>
+<div class="tw"><table>
+<tr><th>Area</th><th>Fixed input</th></tr>
+<tr><td>Floor</td><td>Intro → Zone 1 → Zone 2 → Zone 3 → Zone 4, strictly in order. Display names stay exactly these.</td></tr>
+<tr><td>Platform</td><td>PWA installed from a link; Android Chrome and iPhone Safari (iOS 16.4+); hosted on Cloudflare Pages.</td></tr>
+<tr><td>Backend</td><td>Supabase — Auth (Google), Postgres, Realtime, Edge Functions. Web Push for alerts.</td></tr>
+<tr><td>People</td><td>Google sign-in for <code>@paramfoundation.org</code> / <code>@paraminnovation.org</code> only. Admins = named emails.</td></tr>
+<tr><td>Roster</td><td>Zones are held in <strong>time slots</strong>: facilitators book 1-hour cells up to 3 days ahead, an admin approves; several people per zone; breaks, rotation, leave and cover; an unheld zone falls back to the previous zone's holder for alerts. Admin sees the whole day on one screen.</td></tr>
+<tr><td>Demo space</td><td>Inside Zone 4. Fixed timetable (3 demos on weekdays, 5 on weekends, admin-modifiable), a host facilitator per demo who taps Start/Done; zones tap <strong>"to demo"</strong> with a number when part of a batch leaves; attendance = the sum. Where people go afterwards is not tracked.</td></tr>
+<tr><td>Calendar</td><td>Tuesday–Sunday, 09:00–20:00 IST. Mondays closed.</td></tr>
+<tr><td>Batch</td><td>Created at Intro with head-count (1–200) and age band (under 10 · 10–15 · 16–25 · adults · mixed). ID <code>DDMMM-NN</code>. Count adjustable at each zone's Start. Undo within 60 s. Any number of batches may engage in one zone at once.</td></tr>
+<tr><td>Metrics</td><td>TOE = Done − Start per zone · ToT = next Start − previous Done · Total dwell = Zone 4 Done − Intro Start = ΣTOE + ΣToT.</td></tr>
+<tr><td>Day end</td><td>20:00 IST: open batches and demos → Incomplete (kept, excluded from averages). Slots simply end.</td></tr>
+<tr><td>Offline</td><td>Taps never wait for the network; phone time is the metric time, server time is kept alongside.</td></tr>
+</table></div>
+
+<h2 id="s2"><span class="num">2</span>Architecture</h2>
+<p>Three pieces, no server of our own to run: the app is static files on Cloudflare Pages; every tap goes to Supabase as a call to one database function; Supabase pushes changes back to open phones, and every notification — batch alert, slot reminder, demo start — is a row in <code>notify_queue</code> that a webhook hands to the Edge Function to send.</p>
+
+<figure>
+<svg viewBox="0 0 960 440" role="img" aria-label="Facilitator phones load the SIKE PWA from Cloudflare Pages, sign in and send taps to Supabase, receive live row changes from Realtime, and receive Web Push notifications sent by an Edge Function through FCM or APNs.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#4A79B8"/></marker>
+</defs>
+<rect class="box" x="380" y="28" width="200" height="50" rx="6"/>
+<text class="t-h" x="480" y="48" text-anchor="middle">Cloudflare Pages</text>
+<text class="t-s" x="480" y="65" text-anchor="middle">static PWA files, HTTPS</text>
+
+<rect class="box" x="30" y="90" width="190" height="292" rx="10"/>
+<text class="t-h" x="125" y="114" text-anchor="middle">Facilitator phones</text>
+<text class="t-s" x="125" y="130" text-anchor="middle">Android · iPhone</text>
+<rect class="box-2" x="50" y="148" width="150" height="44" rx="6"/>
+<text class="t-h" x="125" y="166" text-anchor="middle">SIKE PWA</text>
+<text class="t-s" x="125" y="182" text-anchor="middle">installed from a link</text>
+<rect class="box-2" x="50" y="206" width="150" height="36" rx="6"/>
+<text x="125" y="228" text-anchor="middle">Service worker</text>
+<rect class="box-2" x="50" y="252" width="150" height="36" rx="6"/>
+<text x="125" y="274" text-anchor="middle">IndexedDB outbox</text>
+<rect class="box-2" x="50" y="298" width="150" height="36" rx="6"/>
+<text x="125" y="320" text-anchor="middle">Push listener</text>
+
+<path class="arr" d="M125 90 L125 53 L378 53" marker-end="url(#ah)"/>
+<text class="t-s" x="250" y="46" text-anchor="middle">loads app</text>
+
+<rect class="cont" x="330" y="120" width="360" height="250" rx="10"/>
+<text class="t-h" x="346" y="142">Supabase</text>
+<rect class="box" x="350" y="160" width="130" height="44" rx="6"/>
+<text class="t-h" x="415" y="178" text-anchor="middle">Auth</text>
+<text class="t-s" x="415" y="194" text-anchor="middle">Google provider</text>
+<rect class="box" x="350" y="232" width="130" height="44" rx="6"/>
+<text class="t-h" x="415" y="250" text-anchor="middle">Postgres + RLS</text>
+<text class="t-s" x="415" y="266" text-anchor="middle">tables · apply_tap()</text>
+<rect class="box" x="560" y="160" width="120" height="44" rx="6"/>
+<text class="t-h" x="620" y="178" text-anchor="middle">Realtime</text>
+<text class="t-s" x="620" y="194" text-anchor="middle">streams row changes</text>
+<rect class="box" x="560" y="232" width="120" height="44" rx="6"/>
+<text class="t-h" x="620" y="250" text-anchor="middle">Edge Function</text>
+<text class="t-s" x="620" y="266" text-anchor="middle">notify</text>
+<rect class="box-2" x="350" y="304" width="330" height="44" rx="6"/>
+<text class="t-h" x="515" y="322" text-anchor="middle">pg_cron · 20:00 IST close · reminders every minute</text>
+<text class="t-s" x="515" y="338" text-anchor="middle">closes open batches and demos · queues slot reminders</text>
+
+<line class="arr" x1="220" y1="182" x2="346" y2="182" marker-end="url(#ah)"/>
+<text class="t-s" x="284" y="174" text-anchor="middle">Google sign-in</text>
+<line class="arr" x1="220" y1="254" x2="346" y2="254" marker-end="url(#ah)"/>
+<text class="t-s" x="284" y="246" text-anchor="middle">RPC apply_tap</text>
+
+<path class="arr" d="M480 244 L520 244 L520 182 L556 182" marker-end="url(#ah)"/>
+<text class="t-s" x="500" y="236" text-anchor="middle">changes</text>
+<line class="arr" x1="480" y1="264" x2="556" y2="264" marker-end="url(#ah)"/>
+<text class="t-s" x="519" y="280" text-anchor="middle">notify_queue webhook</text>
+
+<path class="arr-d" d="M620 158 L620 104 L224 104" marker-end="url(#ah)"/>
+<text class="t-s" x="420" y="97" text-anchor="middle">live changes to every open app</text>
+
+<rect class="box" x="750" y="232" width="190" height="44" rx="6"/>
+<text class="t-h" x="845" y="250" text-anchor="middle">Push services</text>
+<text class="t-s" x="845" y="266" text-anchor="middle">FCM (Android) · APNs (iPhone)</text>
+<line class="arr-b" x1="680" y1="254" x2="746" y2="254" marker-end="url(#ahb)"/>
+<text class="t-s t-b" x="713" y="246" text-anchor="middle">Web Push</text>
+<path class="arr-b" d="M845 276 L845 410 L125 410 L125 386" marker-end="url(#ahb)"/>
+<text class="t-s t-b" x="485" y="402" text-anchor="middle">notification to the next zone's phones</text>
+</svg>
+<figcaption>Solid arrows are requests the phone makes; the dashed arrow is Supabase Realtime pushing row changes to any app that is open; the blue path is the alert route — a tap becomes rows (the leg, and one <code>notify_queue</code> row per recipient, with the recipients resolved in SQL from the roster), the queue row fires the Edge Function, the function sends a Web Push, the push service wakes the phone even when the app is closed.</figcaption>
+</figure>
+
+<h3><span class="num">2.1</span>Technology choices</h3>
+<div class="tw"><table>
+<tr><th>Layer</th><th>Choice</th><th>Why this and not the alternative</th></tr>
+<tr><td>App framework</td><td>Vite + React 18 + TypeScript</td><td>Supabase's own examples and most Web Push guides are written for it; TypeScript catches the zone-order and timestamp mistakes at compile time. Alternative: plain JS — fewer files, more runtime bugs. <span class="pill s">D1</span></td></tr>
+<tr><td>Styling</td><td>Plain CSS with tokens (this document's palette)</td><td>Five screens do not justify a CSS framework; tokens give light/dark for free.</td></tr>
+<tr><td>PWA</td><td><code>vite-plugin-pwa</code> (Workbox)</td><td>Generates the manifest and service worker; pre-caches the app shell so it opens offline; handles the <code>push</code> event.</td></tr>
+<tr><td>Data client</td><td><code>@supabase/supabase-js</code> v2</td><td>Auth, RPC and Realtime in one client; session persists on the phone.</td></tr>
+<tr><td>Business rules</td><td>One Postgres function <code>apply_tap()</code> (security definer)</td><td>Every rule — zone order, roles, Undo window, idempotency — lives in one place the phone cannot bypass. The phone never writes tables directly.</td></tr>
+<tr><td>Push</td><td>Edge Function <code>notify</code> using <code>web-push</code> (VAPID keys), fed by <code>notify_queue</code></td><td>Standard Web Push works for Android Chrome and iOS Safari 16.4+ without Firebase or a native app. Recipients are resolved in SQL (who holds the zone <em>now</em>), so the function only sends.</td></tr>
+<tr><td>Scheduling</td><td><code>pg_cron</code> inside Postgres</td><td>The 20:00 IST close and the every-minute slot-reminder check are pure SQL; no external scheduler to keep alive.</td></tr>
+<tr><td>Hosting</td><td>Cloudflare Pages from a GitHub repo, <code>main</code> → production</td><td>Push-to-deploy; free HTTPS, which PWA install and Web Push both require.</td></tr>
+<tr><td>Migrations</td><td>Supabase CLI, SQL files in <code>supabase/migrations/</code></td><td>Schema is versioned with the code; a second site later is a re-run.</td></tr>
+</table></div>
+
+<h2 id="s3"><span class="num">3</span>Screens</h2>
+<p>Nine screens: six for the floor, one for the demo host, two for admins. Every floor action is one or two taps and the button you need most is the biggest thing on the screen. Wireframes use example data — batch codes, counts, names (A–E) and times are illustrative, not recorded.</p>
+
+<div class="phones">
+
+<div class="shot">
+<h4>S1 · Sign in</h4>
+<div class="phone">
+  <div class="sb"><span>10:24</span><span>▮▮▮ 92%</span></div>
+  <div style="margin-top:auto;text-align:center">
+    <div style="font-family:var(--font-display);font-weight:700;font-size:34px;letter-spacing:.04em">SIKE</div>
+    <div class="meta" style="letter-spacing:.06em;text-transform:uppercase;font-size:9px">Sequence · Inform · Keep time · Engage</div>
+    <div class="meta" style="margin-top:6px">PARSEC Whitefield</div>
+  </div>
+  <div style="margin-top:auto">
+    <div class="btn p">Continue with Google</div>
+    <div class="meta" style="text-align:center;margin-top:8px">Foundation accounts only<br>@paramfoundation.org · @paraminnovation.org</div>
+  </div>
+  <div style="height:18px"></div>
+</div>
+<div class="cap">FR-01, FR-02. One button. A non-Foundation account is signed out again with the message shown.</div>
+</div>
+
+<div class="shot">
+<h4>S2 · Roster</h4>
+<div class="phone">
+  <div class="sb"><span>10:24</span><span>▮▮▮ 92%</span></div>
+  <div class="ph"><b>Roster</b><small>Wed 02 Sep</small></div>
+  <div class="chips"><span class="chip on">Wed</span><span class="chip">Thu</span><span class="chip">Fri</span><span class="chip">Sat</span><span class="chip" style="margin-left:auto">Mark leave</span></div>
+  <div class="sec">On now · 10:24</div>
+  <div class="card" style="padding:6px 8px">
+    <div class="grid6"><span>Intro<br><b>A</b></span><span>Z1<br><b>B</b></span><span style="color:var(--brand)">Z2<br><b>You</b></span><span>Z3<br><b>D</b></span><span style="color:var(--warn)">Z4<br><b>—</b></span><span>Demo<br><b>—</b></span></div>
+  </div>
+  <div class="sec">Today · tap an empty cell to book</div>
+  <table class="grid">
+    <tr><th></th><th>In</th><th>Z1</th><th>Z2</th><th>Z3</th><th>Z4</th><th>D</th></tr>
+    <tr><th>09</th><td class="ok">A</td><td class="ok">B</td><td class="me">You</td><td class="ok">D</td><td class="gap"></td><td></td></tr>
+    <tr><th>10</th><td class="ok">A</td><td class="ok">B</td><td class="me">You</td><td class="ok">D</td><td class="gap"></td><td></td></tr>
+    <tr><th>11</th><td class="ok">A</td><td class="ok">B</td><td class="me">You</td><td class="ok">D</td><td class="gap"></td><td class="ok">C</td></tr>
+    <tr><th>12</th><td class="ok">B</td><td class="me">You</td><td class="ok">D</td><td class="ok">A</td><td class="ok">C</td><td></td></tr>
+    <tr><th>13</th><td class="ok">B</td><td class="me">You</td><td class="ok">D</td><td class="ok">A</td><td class="ok">C</td><td></td></tr>
+    <tr><th>14</th><td class="ok">B</td><td class="pend">You?</td><td class="ok">D</td><td class="ok">A</td><td class="ok">C</td><td class="ok">D</td></tr>
+    <tr><th>…</th><td colspan="6" style="text-align:center;color:var(--muted)">scroll for 15–20</td></tr>
+  </table>
+  <div class="tabs"><span class="on">Roster</span><span>My zone</span><span>Dashboard</span></div>
+</div>
+<div class="cap">FR-04, FR-05, FR-05b. Four day tabs (today + 3). "On now" answers the question every facilitator has. Solid cells are approved, <em>You?</em> is a booking waiting for approval, amber is an unheld hour. Cover for Z4 09–12 falls to Z3's holder automatically.</div>
+</div>
+
+<div class="shot">
+<h4>S3 · My zone (Zone 2)</h4>
+<div class="phone">
+  <div class="sb"><span>10:24</span><span>▮▮▮ 92%</span></div>
+  <div class="ph"><b>Zone 2</b><small>You + C · until 12:00</small></div>
+  <div class="sec">Now engaging</div>
+  <div class="card hi">
+    <div class="row"><span class="bcode">02SEP-07</span><span class="meta">24 · 10–15</span></div>
+    <div class="timer">08:42</div>
+    <div class="btn p">DONE</div>
+    <div class="row" style="margin-top:6px"><span class="btn sm">To demo…</span><span class="meta">effective 24</span></div>
+  </div>
+  <div class="sec">Heading to you</div>
+  <div class="card">
+    <div class="row"><span class="bcode">02SEP-08</span><span class="tag tot">in transit · 01:12</span></div>
+    <div class="row"><span class="meta">18 visitors · from Zone 1</span><span class="btn sm p">START</span></div>
+  </div>
+  <div class="card">
+    <div class="row"><span class="bcode">02SEP-09</span><span class="tag grey">engaging at Zone 1 · 04:05</span></div>
+    <div class="row"><span class="meta">30 visitors</span><span class="btn sm off">START</span></div>
+  </div>
+  <div class="card" style="background:var(--surface-2);border-color:transparent">
+    <div class="row"><span class="meta">Today · Zone 2</span><span class="meta">6 batches</span></div>
+    <div class="row"><span class="tag toe">avg TOE 09:10</span><span class="tag tot">avg ToT-in 01:05</span></div>
+  </div>
+  <div class="tabs"><span>Roster</span><span class="on">My zone</span><span>Dashboard</span></div>
+</div>
+<div class="cap">FR-09 to FR-12, FR-16. The running TOE clock is the hero. The queue shows both alert stages; START is live only once the previous zone has tapped Done. "To demo…" opens a number pad (FR-11b) and lowers the effective count. The header shows when your slot ends.</div>
+</div>
+
+<div class="shot">
+<h4>S4 · New batch (Intro only)</h4>
+<div class="phone">
+  <div class="sb"><span>10:24</span><span>▮▮▮ 92%</span></div>
+  <div class="ph"><b>Intro</b><small>New batch · 02SEP-10</small></div>
+  <div class="sec">Head-count</div>
+  <div class="card">
+    <div class="stepper"><span>−</span><div class="num-big">24</div><span>+</span></div>
+    <div class="meta" style="text-align:center;margin-top:4px">tap the number to type</div>
+  </div>
+  <div class="sec">Age band</div>
+  <div class="chips"><span class="chip">under 10</span><span class="chip on">10–15</span><span class="chip">16–25</span><span class="chip">adults</span><span class="chip">mixed</span></div>
+  <div style="margin-top:auto"><div class="btn p" style="padding:14px">START</div></div>
+  <div class="tabs"><span>Roster</span><span class="on">My zone</span><span>Dashboard</span></div>
+</div>
+<div class="cap">FR-07, FR-08. Replaces the queue on the Intro facilitator's My zone screen. Count, band, START — three taps.</div>
+</div>
+
+<div class="shot">
+<h4>S5 · Start sheet (any zone)</h4>
+<div class="phone">
+  <div class="sb"><span>10:24</span><span>▮▮▮ 92%</span></div>
+  <div class="ph"><b>Zone 2</b><small>You + 1 other</small></div>
+  <div class="sec">Now engaging</div>
+  <div class="card hi"><div class="row"><span class="bcode">02SEP-07</span><span class="meta">24 · 10–15</span></div><div class="timer">08:42</div></div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="ph"><b>Start 02SEP-08</b><small>from Zone 1</small></div>
+    <div class="meta">Head-count — change it if people left or joined</div>
+    <div class="stepper"><span>−</span><div class="num-big">18</div><span>+</span></div>
+    <div class="btn p" style="padding:13px">START · ToT ends here</div>
+    <div class="meta" style="text-align:center">Cancel</div>
+  </div>
+</div>
+<div class="cap">FR-10. Count is pre-filled with the previous zone's <em>effective</em> count (its count minus anyone who left for the demo); the original is kept in the record. Confirming ends the ToT clock and starts this zone's TOE.</div>
+</div>
+
+<div class="shot">
+<h4>S3b · Undo window</h4>
+<div class="phone">
+  <div class="sb"><span>10:25</span><span>▮▮▮ 92%</span></div>
+  <div class="ph"><b>Zone 2</b><small>You + 1 other</small></div>
+  <div class="sec">Now engaging</div>
+  <div class="card hi"><div class="row"><span class="bcode">02SEP-07</span><span class="meta">24 · 10–15</span></div><div class="timer">09:31</div><div class="btn p">DONE</div></div>
+  <div class="card hi"><div class="row"><span class="bcode">02SEP-08</span><span class="meta">18 · 10–15</span></div><div class="timer">00:13</div><div class="btn p">DONE</div></div>
+  <div class="sec">Heading to you</div>
+  <div class="card"><div class="row"><span class="bcode">02SEP-09</span><span class="tag grey">engaging at Zone 1 · 04:54</span></div><div class="row"><span class="meta">30 visitors</span><span class="btn sm off">START</span></div></div>
+  <div class="toast"><span>Started 02SEP-08</span><b>UNDO · 0:47</b></div>
+  <div class="tabs"><span>Roster</span><span class="on">My zone</span><span>Dashboard</span></div>
+</div>
+<div class="cap">FR-12, FR-11c. After any tap a 60-second Undo bar appears; only the person who tapped sees it. Any number of batches can be engaging in one zone at once — each has its own clock.</div>
+</div>
+
+<div class="shot">
+<h4>S6 · Dashboard</h4>
+<div class="phone">
+  <div class="sb"><span>10:24</span><span>▮▮▮ 92%</span></div>
+  <div class="ph"><b>Dashboard</b><small>‹ Wed 02 Sep 2026 ›</small></div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">9</div><div class="l">batches</div></div>
+    <div class="kpi"><div class="v">6</div><div class="l">complete</div></div>
+    <div class="kpi"><div class="v" style="color:var(--warn)">1</div><div class="l">incomplete</div></div>
+    <div class="kpi"><div class="v">54:21</div><div class="l">avg dwell</div></div>
+  </div>
+  <table class="mini">
+    <tr><th>Zone</th><th class="n">n</th><th class="n">avg TOE</th><th class="n">avg ToT-in</th></tr>
+    <tr><td>Intro</td><td class="n">9</td><td class="n">08:15</td><td class="n">—</td></tr>
+    <tr><td>Zone 1</td><td class="n">8</td><td class="n">11:02</td><td class="n">00:58</td></tr>
+    <tr><td>Zone 2</td><td class="n">7</td><td class="n">09:10</td><td class="n">01:05</td></tr>
+    <tr><td>Zone 3</td><td class="n">6</td><td class="n">11:30</td><td class="n">00:49</td></tr>
+    <tr><td>Zone 4</td><td class="n">6</td><td class="n">10:20</td><td class="n">01:12</td></tr>
+  </table>
+  <div class="bars">
+    <div><span class="z">Intro</span><i class="toe" style="width:41%"></i></div>
+    <div><span class="z">Z1</span><i class="tot" style="width:5%"></i><i class="toe" style="width:55%"></i></div>
+    <div><span class="z">Z2</span><i class="tot" style="width:5.5%"></i><i class="toe" style="width:46%"></i></div>
+    <div><span class="z">Z3</span><i class="tot" style="width:4%"></i><i class="toe" style="width:57%"></i></div>
+    <div><span class="z">Z4</span><i class="tot" style="width:6%"></i><i class="toe" style="width:52%"></i></div>
+  </div>
+  <div class="meta" style="font-size:9px"><span style="color:var(--tot)">■</span> ToT-in &nbsp;<span style="color:var(--toe)">■</span> TOE · minutes, same scale</div>
+  <div class="card" style="padding:6px 8px;background:var(--surface-2);border-color:transparent"><div class="row"><span class="meta">Demos today</span><span class="meta">2 of 3 done</span></div><div class="row"><span class="meta">11:30 · 24 min · <b>31</b> attended</span><span class="meta">14:30 · 22 min · <b>27</b></span></div></div>
+  <div class="tabs"><span>Roster</span><span>My zone</span><span class="on">Dashboard</span></div>
+</div>
+<div class="cap">FR-17, FR-18. One day per view; the bars are the day's walk through the floor — coral transition, teal engagement — drawn to one scale so a long gap is visible at a glance. Averages exclude Incomplete batches. Demos show duration and derived attendance.</div>
+</div>
+
+<div class="shot">
+<h4>S7 · Admin · Incomplete &amp; settings</h4>
+<div class="phone">
+  <div class="sb"><span>20:05</span><span>▮▮▮ 61%</span></div>
+  <div class="ph"><b>Admin</b><small>you are admin</small></div>
+  <div class="sec">Incomplete today</div>
+  <div class="card" style="border-color:var(--warn)">
+    <div class="row"><span class="bcode">02SEP-03</span><span class="tag warn">stuck · Zone 3</span></div>
+    <div class="row"><span class="meta">12 visitors · started 11:40, no Done</span></div>
+    <div class="row" style="margin-top:7px"><span class="btn sm">Close as incomplete</span><span class="btn sm" style="color:var(--danger)">Delete</span></div>
+  </div>
+  <div class="sec">Settings</div>
+  <div class="card">
+    <div class="row"><span>Closing time</span><span class="bcode">20:00 IST</span></div>
+    <div class="row"><span>Age bands</span><span class="meta">5 bands</span></div>
+    <div class="row"><span>Hours · grid</span><span class="meta">09–20 · 1 h</span></div>
+    <div class="row"><span>Demo times</span><span class="meta">3 weekday · 5 weekend</span></div>
+    <div class="row"><span>Admins</span><span class="meta">2 · set at deploy</span></div>
+  </div>
+  <div class="tabs"><span>Roster</span><span>My zone</span><span class="on">Dashboard</span></div>
+</div>
+<div class="cap">FR-19, FR-20. Reached from the Dashboard by admins only. Before 20:00 a stuck batch shows under "Still open"; after the auto-close it appears here as Incomplete.</div>
+</div>
+
+<div class="shot">
+<h4>S8 · Admin · Day view</h4>
+<div class="phone">
+  <div class="sb"><span>08:50</span><span>▮▮▮ 98%</span></div>
+  <div class="ph"><b>Day view</b><small>‹ Wed 02 Sep ›</small></div>
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi"><div class="v" style="color:var(--brand)">2</div><div class="l">pending</div></div>
+    <div class="kpi"><div class="v" style="color:var(--warn)">3 h</div><div class="l">unheld</div></div>
+    <div class="kpi"><div class="v">E</div><div class="l">on leave</div></div>
+  </div>
+  <table class="grid">
+    <tr><th></th><th>In</th><th>Z1</th><th>Z2</th><th>Z3</th><th>Z4</th><th>D</th></tr>
+    <tr><th>09</th><td class="ok">A</td><td class="ok">B</td><td class="ok">C</td><td class="ok">D</td><td class="gap">D↑</td><td></td></tr>
+    <tr><th>11</th><td class="ok">A</td><td class="ok">B</td><td class="ok">C</td><td class="ok">D</td><td class="gap">D↑</td><td class="ok">C</td></tr>
+    <tr><th>12</th><td class="ok">B</td><td class="ok">C</td><td class="ok">D</td><td class="ok">A</td><td class="ok">C</td><td></td></tr>
+    <tr><th>13</th><td class="ok">B</td><td class="ok">C</td><td class="brk">D brk</td><td class="ok">A</td><td class="ok">C</td><td></td></tr>
+    <tr><th>14</th><td class="ok">B</td><td class="pend">C?</td><td class="ok">D</td><td class="ok">A</td><td class="ok">C</td><td class="pend">D?</td></tr>
+  </table>
+  <div class="sec">Pending</div>
+  <div class="card"><div class="row"><span><span class="bcode">C</span> <span class="meta">Zone 1 · 14–15</span></span><span><span class="btn sm p">✓</span> <span class="btn sm">✗</span></span></div></div>
+  <div class="card"><div class="row"><span><span class="bcode">D</span> <span class="meta">Demo host · 14:30</span></span><span><span class="btn sm p">✓</span> <span class="btn sm">✗</span></span></div></div>
+  <div class="tabs"><span>Roster</span><span>My zone</span><span class="on">Dashboard</span></div>
+</div>
+<div class="cap">FR-06, S15. The whole day at a glance: approved cells, pending cells with a question mark, unheld hours in amber with the automatic cover shown (D↑ = Z3's holder covers Z4), a break inside a slot. Long-press a cell to add, move or remove a slot; approve or reject from the list below.</div>
+</div>
+
+<div class="shot">
+<h4>S9 · Demo host</h4>
+<div class="phone">
+  <div class="sb"><span>14:36</span><span>▮▮▮ 70%</span></div>
+  <div class="ph"><b>Demo host</b><small>Wed 02 Sep · you host 14:30</small></div>
+  <div class="card"><div class="row"><span class="bcode">11:30</span><span class="tag toe">done · 24 min</span></div><div class="row"><span class="meta">attended 31 (Z1 14 · Z2 11 · Z3 6)</span><span class="meta">host count 30</span></div></div>
+  <div class="sec">Now</div>
+  <div class="card hi">
+    <div class="row"><span class="bcode">Demo 2 · 14:30</span><span class="meta">host: you</span></div>
+    <div class="timer">06:12</div>
+    <div class="row"><span class="meta">attended so far</span><span class="bcode">27</span></div>
+    <div class="row"><span class="meta">Z1 12 · Z2 9 · Z3 6</span><span class="meta">Head-count: <span class="bcode">[ 30 ]</span></span></div>
+    <div class="btn p" style="margin-top:6px">DONE</div>
+  </div>
+  <div class="card"><div class="row"><span class="bcode">17:30</span><span class="tag grey">upcoming · host B</span></div></div>
+  <div class="tabs"><span>Roster</span><span class="on">My zone</span><span>Dashboard</span></div>
+</div>
+<div class="cap">FR-23 to FR-26. Appears in place of My zone while you hold a demo-host slot. Start/Done is the same pattern as a zone; attendance is the live sum of the zones' "to demo" taps, with your own head-count typed beside it as a check.</div>
+</div>
+
+</div>
+
+<h3><span class="num">3.1</span>Tap budget</h3>
+<div class="tw"><table>
+<tr><th>Action</th><th class="n">Taps</th><th>Where</th></tr>
+<tr><td>Join a zone</td><td class="n">1</td><td>S2</td></tr>
+<tr><td>Create a batch (Intro)</td><td class="n">3</td><td>S4 — count, band, START (typing the count is extra)</td></tr>
+<tr><td>Start a batch at a zone</td><td class="n">2</td><td>S3 START → S5 confirm (+1 per count change)</td></tr>
+<tr><td>Done</td><td class="n">1</td><td>S3</td></tr>
+<tr><td>Undo</td><td class="n">1</td><td>S3b, within 60 s</td></tr>
+<tr><td>To demo</td><td class="n">2</td><td>S3 — To demo…, then the number</td></tr>
+<tr><td>Book a slot</td><td class="n">2</td><td>S2 — tap cell, confirm</td></tr>
+<tr><td>Approve a booking</td><td class="n">1</td><td>S8</td></tr>
+<tr><td>Start / Done a demo</td><td class="n">1</td><td>S9</td></tr>
+</table></div>
+
+<h2 id="s4"><span class="num">4</span>Batch journey &amp; data</h2>
+<p>A batch is a row. Each stay in a zone is a <em>leg</em> row with a Start and a Done. Nothing else is stored to describe where a batch is — its stage is always <strong>derived</strong> from its legs, so the queue, the alerts and the metrics can never disagree. Visitors who leave for the demo are recorded as <em>departures</em> against the leg they left, and the batch carries on smaller.</p>
+
+<div class="tw"><table>
+<tr><th>Stage</th><th>Derived from</th><th>Zone <em>z</em> sees</th><th>Zone <em>z+1</em> sees</th><th>Clock running</th></tr>
+<tr><td>Engaging at <em>z</em></td><td>leg(z).started_at set, done_at null</td><td>"Now engaging" card + DONE</td><td>queue: <span class="tag grey">engaging at z</span>, START disabled</td><td><span class="tag toe">TOE(z)</span></td></tr>
+<tr><td>Heading to <em>z+1</em></td><td>leg(z).done_at set, no leg(z+1)</td><td>—</td><td>queue: <span class="tag tot">in transit</span>, START live</td><td><span class="tag tot">ToT(z→z+1)</span></td></tr>
+<tr><td>Complete</td><td>leg(Zone 4).done_at set → trigger sets <code>batches.status = complete</code></td><td>—</td><td>—</td><td>none</td></tr>
+<tr><td>Incomplete</td><td><code>status = incomplete</code>, set by the 20:00 job or an admin</td><td>—</td><td>—</td><td>none</td></tr>
+<tr><td>Part left for demo</td><td><code>demo_departures</code> rows on the leg; effective count = <code>count_in − Σ n</code></td><td>card shows "effective 12"</td><td>Start pre-fills 12</td><td>unchanged — clocks belong to those who stayed</td></tr>
+</table></div>
+
+<h3><span class="num">4.1</span>Entity model</h3>
+<pre class="mermaid">
+erDiagram
+  profiles ||--o{ slots : "books / holds"
+  zones ||--o{ slots : "is held in"
+  profiles ||--o{ push_subscriptions : registers
+  profiles ||--o{ batches : creates
+  batches ||--o{ legs : "has up to 5"
+  zones ||--o{ legs : hosts
+  batches ||--o{ tap_events : logs
+  profiles ||--o{ tap_events : performs
+  profiles ||--o{ demos : hosts
+  demos ||--o{ demo_departures : "receives"
+  legs ||--o{ demo_departures : "loses"
+  profiles ||--o{ notify_queue : "is sent"
+
+  profiles {
+    uuid id PK "= auth.users.id"
+    text email
+    text full_name
+    text avatar_url
+    text role "facilitator | admin"
+  }
+  zones {
+    smallint id PK
+    text code "intro z1 z2 z3 z4"
+    text name "Intro, Zone 1 ..."
+    smallint position "0..4"
+    text site "whitefield"
+  }
+  slots {
+    uuid id PK
+    text kind "zone | demo_host | break | leave"
+    smallint zone_id FK "null for demo_host, break, leave"
+    uuid profile_id FK
+    timestamptz starts_at
+    timestamptz ends_at
+    text status "pending | approved | rejected | cancelled"
+    boolean is_cover
+    uuid approved_by FK
+    text note
+  }
+  demos {
+    uuid id PK
+    date service_date
+    time scheduled_at "from timetable"
+    uuid host_id FK
+    timestamptz started_at
+    timestamptz done_at
+    smallint host_headcount
+    text status "planned | running | done | incomplete"
+  }
+  demo_departures {
+    uuid id PK
+    uuid leg_id FK
+    uuid demo_id FK "null if outside any window"
+    smallint n
+    timestamptz at
+    uuid tapped_by FK
+  }
+  notify_queue {
+    uuid id PK
+    uuid profile_id FK
+    text kind "batch_start batch_done undo slot_reminder demo_start pending_booking"
+    text title
+    text body
+    text tag
+    timestamptz created_at
+    timestamptz sent_at
+  }
+  batches {
+    uuid id PK
+    text code "02SEP-07"
+    date service_date
+    smallint seq
+    text site
+    text age_band
+    smallint initial_count
+    text status "active | complete | incomplete"
+    uuid created_by FK
+    timestamptz created_at
+    timestamptz completed_at
+  }
+  legs {
+    uuid id PK
+    uuid batch_id FK
+    smallint zone_id FK
+    smallint count_in
+    timestamptz started_at "metric time"
+    timestamptz done_at "metric time"
+    timestamptz server_started_at
+    timestamptz server_done_at
+    uuid started_by FK
+    uuid done_by FK
+  }
+  tap_events {
+    uuid id PK
+    uuid tap_id "client-generated, unique"
+    uuid batch_id FK
+    smallint zone_id FK
+    uuid profile_id FK
+    text action "start done undo to_demo demo_start demo_done"
+    timestamptz client_ts
+    timestamptz server_ts
+    jsonb payload
+  }
+  push_subscriptions {
+    uuid id PK
+    uuid profile_id FK
+    text endpoint "unique"
+    text p256dh
+    text auth
+    text user_agent
+    timestamptz last_seen_at
+  }
+  app_settings {
+    text key PK
+    jsonb value "closing_time, age_bands, admin_emails"
+  }
+</pre>
+
+<div class="tw"><table>
+<tr><th>Table</th><th>One row is…</th><th>Written by</th><th>Notes</th></tr>
+<tr><td><code>profiles</code></td><td>a signed-in staff member</td><td>trigger on sign-up</td><td>role comes from <code>app_settings.admin_emails</code> at first sign-in</td></tr>
+<tr><td><code>zones</code></td><td>one of the five stations</td><td>migration (seed)</td><td><code>position</code> is what enforces order; names are display only</td></tr>
+<tr><td><code>slots</code></td><td>one person in one zone (or hosting, on break, on leave) from a start to an end time</td><td>phone (own, pending) · admin (any)</td><td>only <code>approved</code> slots count; a break is a slot of kind <code>break</code> that overlaps the person's zone slot; leave is a whole-day slot; <code>is_cover</code> marks admin-added cover</td></tr>
+<tr><td><code>demos</code></td><td>one timetabled demo on one day</td><td>generated from the timetable each morning · host via <code>apply_tap</code></td><td><code>host_id</code> comes from the approved demo-host slot</td></tr>
+<tr><td><code>demo_departures</code></td><td>"n visitors left this leg for the demo"</td><td><code>apply_tap</code> only</td><td>resolved to the demo whose window (scheduled − 30 min → done) contains <code>at</code>; else <code>demo_id</code> null and listed for the admin</td></tr>
+<tr><td><code>notify_queue</code></td><td>one notification to one person</td><td>triggers and cron</td><td>the only thing the Edge Function reads; <code>sent_at</code> filled on success</td></tr>
+<tr><td><code>batches</code></td><td>one visitor group</td><td><code>apply_tap</code> only</td><td><code>code</code> unique per site + date; <code>seq</code> is the day counter</td></tr>
+<tr><td><code>legs</code></td><td>one batch in one zone</td><td><code>apply_tap</code> only</td><td>unique on (batch_id, zone_id); <code>count_in</code> may differ from the previous leg</td></tr>
+<tr><td><code>tap_events</code></td><td>one press of a button, including Undo</td><td><code>apply_tap</code> only</td><td>append-only audit trail; the source for "who tapped what, when"</td></tr>
+<tr><td><code>push_subscriptions</code></td><td>one phone's push endpoint</td><td>phone (own rows)</td><td>a person with two devices has two rows; 410 Gone deletes a row</td></tr>
+<tr><td><code>app_settings</code></td><td>one setting</td><td>admin</td><td>closing time, age bands, admin emails, site label</td></tr>
+</table></div>
+
+<h3><span class="num">4.2</span>Rules the database enforces — <code>apply_tap()</code></h3>
+<p>The phone calls one function: <code>apply_tap(tap_id, action, zone_id, batch_id, count, age_band, client_ts, demo_id)</code> with <code>action</code> ∈ start · done · undo · to_demo · demo_start · demo_done. It runs as security definer, so these checks cannot be skipped by a modified client.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Rule</th><th>Requirement</th></tr>
+<tr><td>R1</td><td>Caller <strong>holds</strong> <code>zone_id</code> right now: an approved zone slot covering <code>now()</code> and no break covering it — or the caller is the automatic cover (holder of the previous zone while this one is unheld) — or an admin. Nobody else can tap in a zone.</td><td>FR-06b, FR-06d</td></tr>
+<tr><td>R2</td><td><code>start</code> at Intro (position 0) creates the batch: needs <code>count</code> 1–200 and <code>age_band</code> from the settings list; assigns the next <code>seq</code> for today; creates leg 0.</td><td>FR-07, FR-08</td></tr>
+<tr><td>R3</td><td><code>start</code> at position <em>p</em> &gt; 0 requires leg(p−1).done_at not null and no leg(p). <code>count_in</code> = given count, else previous leg's count.</td><td>FR-10, FR-11</td></tr>
+<tr><td>R4</td><td><code>done</code> requires leg(zone).started_at set and done_at null. Done at position 4 also sets <code>batches.status = complete</code>.</td><td>FR-11</td></tr>
+<tr><td>R5</td><td><code>undo</code> requires the batch's latest <code>tap_event</code> to be by the caller, ≤ 60 s old, and not already undone. Undo of start deletes the leg (and the batch if Intro); undo of done nulls <code>done_at</code>.</td><td>FR-12</td></tr>
+<tr><td>R6</td><td>Idempotent: a repeated <code>tap_id</code> returns the first result and changes nothing — safe for offline retries.</td><td>FR-13</td></tr>
+<tr><td>R7</td><td>Metric time = <code>client_ts</code> if within 10 minutes of <code>now()</code>; otherwise <code>now()</code>, and the event is flagged <code>clock_skew</code> in payload. Server time is always stored alongside.</td><td>FR-13</td></tr>
+<tr><td>R8</td><td>Any tap on a batch with status other than <code>active</code> is refused.</td><td>FR-19</td></tr>
+<tr><td>R9</td><td><code>to_demo</code> requires an engaging leg in the caller's zone and <code>1 ≤ n ≤ effective count</code>; writes a <code>demo_departures</code> row, resolving <code>demo_id</code> from the window rule.</td><td>FR-11b, FR-25</td></tr>
+<tr><td>R10</td><td><code>demo_start</code> / <code>demo_done</code> require an approved demo-host slot covering now (or admin); <code>demo_start</code> queues a "demo started" notification to every current zone holder; <code>demo_done</code> may carry <code>count</code> as the host head-count.</td><td>FR-24, FR-26</td></tr>
+<tr><td>R11</td><td>Every leg records who started and who finished it; if the slot changed in between, both names are kept — a handover mid-batch needs no special action.</td><td>—</td></tr>
+</table></div>
+
+
+<h3><span class="num">4.3</span>Who holds a zone right now</h3>
+<p>One SQL function, <code>zone_holders(zone_id, at)</code>, answers this for the tap rule, the alerts and the "On now" strip. It never guesses — it reads approved slots.</p>
+<div class="tw"><table>
+<tr><th>Step</th><th>Rule</th><th>Example at 10:24</th></tr>
+<tr><td>1</td><td>People with an <code>approved</code> zone slot for this zone whose <code>starts_at ≤ at &lt; ends_at</code></td><td>Zone 2 → C</td></tr>
+<tr><td>2</td><td>Remove anyone with a <code>break</code> slot covering <code>at</code></td><td>at 13:10 Zone 2 → D is on break → nobody</td></tr>
+<tr><td>3</td><td>If empty: holders of the zone one position earlier (recursively, at most down to Intro) — marked <em>cover</em></td><td>Zone 4 (E on leave) → Zone 3's holder D</td></tr>
+<tr><td>4</td><td>If still empty: admins — marked <em>fallback</em></td><td>Intro unheld → admins</td></tr>
+</table></div>
+
+<figure>
+<svg viewBox="0 0 960 372" role="img" aria-label="Roster grid for one weekday, 09:00 to 20:00, six rows: Intro, Zones 1 to 4, Demo host. Facilitators A to D rotate; E is on leave so Zone 4 is covered by the Zone 3 holder and is unheld after 18:00; Zone 2 has a break at 13:00 and a pending booking at 18:00; three demos are hosted at 11:30, 14:30 and 17:30.">
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker></defs>
+<g class="t-s">
+<text x="130" y="30" text-anchor="middle">09</text><text x="200" y="30" text-anchor="middle">10</text><text x="270" y="30" text-anchor="middle">11</text><text x="340" y="30" text-anchor="middle">12</text><text x="410" y="30" text-anchor="middle">13</text><text x="480" y="30" text-anchor="middle">14</text><text x="550" y="30" text-anchor="middle">15</text><text x="620" y="30" text-anchor="middle">16</text><text x="690" y="30" text-anchor="middle">17</text><text x="760" y="30" text-anchor="middle">18</text><text x="830" y="30" text-anchor="middle">19</text><text x="900" y="30" text-anchor="middle">20</text>
+</g>
+<g class="life"><line x1="130" y1="38" x2="130" y2="318"/><line x1="200" y1="38" x2="200" y2="318"/><line x1="270" y1="38" x2="270" y2="318"/><line x1="340" y1="38" x2="340" y2="318"/><line x1="410" y1="38" x2="410" y2="318"/><line x1="480" y1="38" x2="480" y2="318"/><line x1="550" y1="38" x2="550" y2="318"/><line x1="620" y1="38" x2="620" y2="318"/><line x1="690" y1="38" x2="690" y2="318"/><line x1="760" y1="38" x2="760" y2="318"/><line x1="830" y1="38" x2="830" y2="318"/><line x1="900" y1="38" x2="900" y2="318"/></g>
+<g class="t-h"><text x="40" y="72">Intro</text><text x="40" y="118">Zone 1</text><text x="40" y="164">Zone 2</text><text x="40" y="210">Zone 3</text><text x="40" y="256">Zone 4</text><text x="40" y="302">Demo host</text></g>
+<g>
+<rect class="box-2" x="132" y="50" width="206" height="34" rx="4"/><text x="235" y="72" text-anchor="middle">A</text>
+<rect class="box-2" x="342" y="50" width="206" height="34" rx="4"/><text x="445" y="72" text-anchor="middle">B</text>
+<rect class="box-2" x="552" y="50" width="206" height="34" rx="4"/><text x="655" y="72" text-anchor="middle">C</text>
+<rect class="box-2" x="762" y="50" width="136" height="34" rx="4"/><text x="830" y="72" text-anchor="middle">A</text>
+<rect class="box-2" x="132" y="96" width="206" height="34" rx="4"/><text x="235" y="118" text-anchor="middle">B</text>
+<rect class="box-2" x="342" y="96" width="206" height="34" rx="4"/><text x="445" y="118" text-anchor="middle">C</text>
+<rect class="box-2" x="552" y="96" width="206" height="34" rx="4"/><text x="655" y="118" text-anchor="middle">D</text>
+<rect class="box-2" x="762" y="96" width="136" height="34" rx="4"/><text x="830" y="118" text-anchor="middle">B</text>
+<rect class="box-2" x="132" y="142" width="206" height="34" rx="4"/><text x="235" y="164" text-anchor="middle">C</text>
+<rect class="box-2" x="342" y="142" width="66" height="34" rx="4"/><text x="375" y="164" text-anchor="middle">D</text>
+<rect x="410" y="142" width="34" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><text class="t-s" x="427" y="164" text-anchor="middle">brk</text>
+<rect class="box-2" x="446" y="142" width="102" height="34" rx="4"/><text x="497" y="164" text-anchor="middle">D</text>
+<rect class="box-2" x="552" y="142" width="206" height="34" rx="4"/><text x="655" y="164" text-anchor="middle">A</text>
+<rect x="762" y="142" width="136" height="34" rx="4" fill="none" stroke="#4A79B8" stroke-width="1.2" stroke-dasharray="5 4"/><text class="t-b" x="830" y="164" text-anchor="middle">C · pending</text>
+<rect class="box-2" x="132" y="188" width="206" height="34" rx="4"/><text x="235" y="210" text-anchor="middle">D</text>
+<rect class="box-2" x="342" y="188" width="206" height="34" rx="4"/><text x="445" y="210" text-anchor="middle">A</text>
+<rect class="box-2" x="552" y="188" width="206" height="34" rx="4"/><text x="655" y="210" text-anchor="middle">B</text>
+<rect class="box-2" x="762" y="188" width="136" height="34" rx="4"/><text x="830" y="210" text-anchor="middle">D</text>
+<rect x="132" y="234" width="206" height="34" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1"/><text x="235" y="256" text-anchor="middle" fill="var(--warn)">D covers ↑</text>
+<rect x="342" y="234" width="206" height="34" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1"/><text x="445" y="256" text-anchor="middle" fill="var(--warn)">A covers ↑</text>
+<rect x="552" y="234" width="206" height="34" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1"/><text x="655" y="256" text-anchor="middle" fill="var(--warn)">B covers ↑</text>
+<rect x="762" y="234" width="136" height="34" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1"/><text x="830" y="256" text-anchor="middle" fill="var(--warn)">D covers ↑</text>
+<rect class="box" x="306" y="280" width="34" height="34" rx="4"/><text x="323" y="302" text-anchor="middle">C</text>
+<rect class="box" x="516" y="280" width="34" height="34" rx="4"/><text x="533" y="302" text-anchor="middle">D</text>
+<rect class="box" x="726" y="280" width="34" height="34" rx="4"/><text x="743" y="302" text-anchor="middle">B</text>
+</g>
+<text class="t-s" x="130" y="340">E is on leave all day → Zone 4 is unheld every hour (amber); alerts fall to the Zone 3 holder (↑).</text>
+<text class="t-s" x="130" y="358">Demo-host cells are 30 minutes at 11:30, 14:30, 17:30 · dashed blue = booked, not yet approved · dashed grey = break.</text>
+</svg>
+<figcaption>The same picture the admin sees on S8, drawn for one weekday. Rotation is just the names shifting one row each three hours; a break, a pending booking and a leave day are all ordinary slot rows with a different <code>kind</code> or <code>status</code>.</figcaption>
+</figure>
+
+<h2 id="s5"><span class="num">5</span>Alerts — the Inform path</h2>
+<p>Two things happen after every tap, on two different channels. Realtime updates the queue on any phone that has the app open. Web Push wakes phones that do not. Both come from the same row change, so they never say different things. Recipients are decided inside the database by <code>zone_holders(next zone, now())</code> at the instant of the tap — a facilitator whose slot ended a minute ago is not disturbed, the one who just started is.</p>
+
+<figure>
+<svg viewBox="0 0 960 440" role="img" aria-label="Sequence: Zone 1 phone calls apply_tap; Postgres writes the leg and tap event; Realtime updates Zone 2's queue; a webhook calls the Edge Function, which resolves the next zone's holders and their subscriptions and sends a Web Push through the push service to Zone 2 phones.">
+<defs>
+<marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker>
+<marker id="ahb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#4A79B8"/></marker>
+</defs>
+<g>
+<rect class="box" x="25" y="20" width="150" height="36" rx="6"/><text class="t-h" x="100" y="43" text-anchor="middle">Zone 1 phone</text>
+<rect class="box" x="215" y="20" width="150" height="36" rx="6"/><text class="t-h" x="290" y="43" text-anchor="middle">Postgres</text>
+<rect class="box" x="405" y="20" width="150" height="36" rx="6"/><text class="t-h" x="480" y="43" text-anchor="middle">Edge Function notify</text>
+<rect class="box" x="595" y="20" width="150" height="36" rx="6"/><text class="t-h" x="670" y="43" text-anchor="middle">Push service</text>
+<rect class="box" x="785" y="20" width="150" height="36" rx="6"/><text class="t-h" x="860" y="43" text-anchor="middle">Zone 2 phones</text>
+<line class="life" x1="100" y1="56" x2="100" y2="400"/>
+<line class="life" x1="290" y1="56" x2="290" y2="400"/>
+<line class="life" x1="480" y1="56" x2="480" y2="400"/>
+<line class="life" x1="670" y1="56" x2="670" y2="400"/>
+<line class="life" x1="860" y1="56" x2="860" y2="400"/>
+</g>
+<line class="arr" x1="100" y1="95" x2="286" y2="95" marker-end="url(#ah2)"/>
+<text class="t-m" x="193" y="87" text-anchor="middle">apply_tap(start, 18)</text>
+<rect class="box-2" x="175" y="112" width="230" height="28" rx="5"/><text class="t-s" x="290" y="130" text-anchor="middle">leg + tap_event + notify_queue rows</text>
+<line class="arr-d" x1="290" y1="165" x2="856" y2="165" marker-end="url(#ah2)"/>
+<text class="t-s" x="575" y="157" text-anchor="middle">Realtime: queue updates</text>
+<line class="arr" x1="290" y1="205" x2="476" y2="205" marker-end="url(#ah2)"/>
+<text class="t-s" x="385" y="197" text-anchor="middle">webhook: INSERT on notify_queue</text>
+<rect class="box-2" x="365" y="232" width="230" height="28" rx="5"/><text class="t-s" x="480" y="250" text-anchor="middle">recipient's subscriptions → send → sent_at</text>
+<line class="arr-b" x1="480" y1="285" x2="666" y2="285" marker-end="url(#ahb2)"/>
+<text class="t-s t-b" x="575" y="277" text-anchor="middle">Web Push · tag 02SEP-08</text>
+<line class="arr-b" x1="670" y1="325" x2="856" y2="325" marker-end="url(#ahb2)"/>
+<text class="t-s t-b" x="765" y="317" text-anchor="middle">wakes phone, shows alert</text>
+<rect class="box" x="770" y="352" width="180" height="40" rx="8"/>
+<text class="t-h" x="860" y="368" text-anchor="middle">02SEP-08 · 18 visitors</text>
+<text class="t-s" x="860" y="384" text-anchor="middle">engaging at Zone 1</text>
+<text class="t-s" x="480" y="425" text-anchor="middle">Done repeats the same path with "heading to you"; the same tag makes it replace the first alert instead of stacking.</text>
+</svg>
+<figcaption>Start at Zone 1, seen from the system. The dashed Realtime arrow reaches every open app in under a second; the blue Web Push route is what reaches a locked phone. A database trigger on <code>legs</code> writes one <code>notify_queue</code> row per person returned by <code>zone_holders(Zone 2, now())</code>; the Edge Function only sends.</figcaption>
+</figure>
+
+<div class="tw"><table>
+<tr><th>Event at zone <em>z</em></th><th>Recipients</th><th>Title</th><th>Body</th><th>Tag</th></tr>
+<tr><td>Start</td><td>holders of <em>z+1</em></td><td>Batch 02SEP-08 · 18 visitors</td><td>engaging at Zone 1</td><td><code>02SEP-08</code></td></tr>
+<tr><td>Done</td><td>holders of <em>z+1</em></td><td>Batch 02SEP-08 · 18 visitors</td><td>heading to you</td><td><code>02SEP-08</code> (replaces)</td></tr>
+<tr><td>Undo</td><td>same</td><td>Batch 02SEP-08</td><td>alert withdrawn</td><td><code>02SEP-08</code> (replaces)</td></tr>
+<tr><td>Done at Zone 4</td><td>nobody</td><td colspan="3">batch marked complete; no alert</td></tr>
+<tr><td>Demo Start</td><td>every current zone holder</td><td>Demo started · 14:30</td><td>expect "to demo" departures</td><td><code>demo-1430</code></td></tr>
+<tr><td>Slot starts in 5 min</td><td>that facilitator</td><td>Zone 3 · 14:00</td><td>your slot starts in 5 minutes</td><td><code>slot-…</code></td></tr>
+<tr><td>Booking still pending at start</td><td>admins</td><td>Pending: C · Zone 1 · 14:00</td><td>approve or reject</td><td><code>pend-…</code></td></tr>
+</table></div>
+
+<h3><span class="num">5.1</span>When push fails</h3>
+<div class="tw"><table>
+<tr><th>Case</th><th>Behaviour</th></tr>
+<tr><td>Push service answers 404 / 410</td><td>Subscription is dead (app uninstalled, permission revoked) — row deleted; nothing else to do.</td></tr>
+<tr><td>Push service answers 429 / 5xx</td><td>Retry twice with back-off inside the function; then give up — the Realtime queue still shows the batch.</td></tr>
+<tr><td>Nobody holds zone <em>z+1</em></td><td><code>zone_holders</code> falls back to the previous zone's holder, then to admins — someone always gets the alert, and the roster (S2, S8) shows the hour in amber so it gets filled.</td></tr>
+<tr><td>Phone has notifications off</td><td>Nothing arrives; the app asks for permission again on next open and shows a banner until granted.</td></tr>
+<tr><td>iPhone not installed to Home Screen</td><td>iOS gives no push to a browser tab — the install guide (Phase 5) makes this step one.</td></tr>
+</table></div>
+
+<h2 id="s6"><span class="num">6</span>Metrics</h2>
+<p>Four SQL views turn legs and departures into TOE, ToT, dwell and demo attendance. The app never computes a metric itself — it reads these views, so the phone card, the dashboard and any future export show the same number.</p>
+<pre><code>create view v_leg_metrics as
+select l.batch_id, z.position, z.name as zone, l.count_in,
+       l.count_in - coalesce((select sum(n) from demo_departures d
+                              where d.leg_id = l.id), 0)          as effective_count,
+       l.started_at, l.done_at,
+       l.done_at - l.started_at                                   as toe,
+       l.started_at - lag(l.done_at) over (partition by l.batch_id
+                                           order by z.position)   as tot_in
+from legs l join zones z on z.id = l.zone_id;
+
+create view v_demo_metrics as                     -- one row per demo
+select d.id, d.service_date, d.scheduled_at, d.host_id,
+       d.done_at - d.started_at                  as duration,
+       coalesce(sum(x.n), 0)                     as attendance,
+       d.host_headcount
+from demos d left join demo_departures x on x.demo_id = d.id
+group by d.id;
+
+create view v_batch_metrics as                    -- one row per batch
+select b.id, b.code, b.service_date, b.status, b.age_band, b.initial_count,
+       sum(m.toe)    as sum_toe,
+       sum(m.tot_in) as sum_tot,
+       max(m.done_at)    filter (where m.position = 4)
+     - min(m.started_at) filter (where m.position = 0) as total_dwell
+from batches b join v_leg_metrics m on m.batch_id = b.id
+group by b.id;
+
+create view v_zone_daily as                       -- one row per zone per day
+select b.service_date, m.zone, m.position,
+       count(m.toe)  as legs_done,
+       avg(m.toe)    as avg_toe,
+       avg(m.tot_in) as avg_tot_in
+from v_leg_metrics m join batches b on b.id = m.batch_id
+where b.status &lt;&gt; 'incomplete' and m.toe is not null
+group by 1, 2, 3;</code></pre>
+
+<h3><span class="num">6.1</span>Worked example — batch 02SEP-07, 24 visitors, band 10–15, 12 leave for the 11:30 demo</h3>
+<div class="tw"><table>
+<tr><th>Zone</th><th class="n">count_in</th><th class="n">to demo</th><th class="n">effective</th><th class="n">Start</th><th class="n">Done</th><th class="n">TOE</th><th class="n">ToT-in</th></tr>
+<tr><td>Intro</td><td class="n">24</td><td class="n">—</td><td class="n">24</td><td class="n mono">10:02:10</td><td class="n mono">10:10:40</td><td class="n mono" style="color:var(--toe)">08:30</td><td class="n mono">—</td></tr>
+<tr><td>Zone 1</td><td class="n">24</td><td class="n">—</td><td class="n">24</td><td class="n mono">10:11:35</td><td class="n mono">10:23:05</td><td class="n mono" style="color:var(--toe)">11:30</td><td class="n mono" style="color:var(--tot)">00:55</td></tr>
+<tr><td>Zone 2</td><td class="n">22 <span class="tag grey">−2</span></td><td class="n" style="color:var(--warn)">12 @ 11:05</td><td class="n">10</td><td class="n mono">10:24:20</td><td class="n mono">10:33:50</td><td class="n mono" style="color:var(--toe)">09:30</td><td class="n mono" style="color:var(--tot)">01:15</td></tr>
+<tr><td>Zone 3</td><td class="n">10</td><td class="n">—</td><td class="n">10</td><td class="n mono">10:34:30</td><td class="n mono">10:46:15</td><td class="n mono" style="color:var(--toe)">11:45</td><td class="n mono" style="color:var(--tot)">00:40</td></tr>
+<tr><td>Zone 4</td><td class="n">10</td><td class="n">—</td><td class="n">10</td><td class="n mono">10:47:25</td><td class="n mono">10:58:05</td><td class="n mono" style="color:var(--toe)">10:40</td><td class="n mono" style="color:var(--tot)">01:10</td></tr>
+<tr><td><strong>Sums</strong></td><td></td><td class="n">12</td><td></td><td></td><td></td><td class="n mono"><strong>51:55</strong></td><td class="n mono"><strong>04:00</strong></td></tr>
+</table></div>
+<div class="callout">
+<p><strong>Identity check:</strong> ΣTOE + ΣToT = 51:55 + 04:00 = <code>55:55</code>. Total dwell = 10:58:05 − 10:02:10 = <code>55:55</code>. ✓</p>
+<p>The check runs on every completed batch in Phase 4 tests; a mismatch can only mean a leg was edited outside <code>apply_tap</code>.</p>
+<p><strong>Demo side:</strong> the 12 who left at 11:05 fall inside the 11:30 demo's window (11:00 → its Done), so they count toward that demo's attendance. Zone 3 pre-filled 10, the facilitator kept it. The batch's clocks describe the 10 who stayed.</p>
+</div>
+<div class="tw"><table>
+<tr><th>Display rule</th><th>Value</th></tr>
+<tr><td>Under one hour</td><td><code>mm:ss</code> — 08:30</td></tr>
+<tr><td>One hour or more</td><td><code>h:mm:ss</code> — 1:02:15</td></tr>
+<tr><td>Averages</td><td>rounded to the second; shown as <code>mm:ss</code></td></tr>
+<tr><td>Live clocks</td><td>tick once a second from the leg's <code>started_at</code> (TOE) or previous <code>done_at</code> (ToT); phone clock used only for display</td></tr>
+</table></div>
+
+<h2 id="s7"><span class="num">7</span>Offline &amp; time</h2>
+<p>Guest WiFi drops. A tap must feel instant and must never be lost, so the phone records first and sends second.</p>
+<figure>
+<svg viewBox="0 0 960 150" role="img" aria-label="A tap is stamped with device time and a tap id, saved to the IndexedDB outbox, sent to apply_tap when online, and the server stores both the client time and its own time. If offline, the tap stays in the outbox and is retried on reconnect.">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker></defs>
+<rect class="box" x="25" y="40" width="150" height="56" rx="6"/><text class="t-h" x="100" y="62" text-anchor="middle">Tap</text><text class="t-s" x="100" y="80" text-anchor="middle">device time + tap_id</text>
+<rect class="box" x="215" y="40" width="150" height="56" rx="6"/><text class="t-h" x="290" y="62" text-anchor="middle">IndexedDB outbox</text><text class="t-s" x="290" y="80" text-anchor="middle">UI updates at once</text>
+<rect class="box" x="405" y="40" width="150" height="56" rx="6"/><text class="t-h" x="480" y="62" text-anchor="middle">Online?</text><text class="t-s" x="480" y="80" text-anchor="middle">navigator.onLine + retry</text>
+<rect class="box" x="595" y="40" width="150" height="56" rx="6"/><text class="t-h" x="670" y="62" text-anchor="middle">RPC apply_tap</text><text class="t-s" x="670" y="80" text-anchor="middle">idempotent on tap_id</text>
+<rect class="box" x="785" y="40" width="150" height="56" rx="6"/><text class="t-h" x="860" y="62" text-anchor="middle">Row written</text><text class="t-s" x="860" y="80" text-anchor="middle">client_ts + server_ts</text>
+<line class="arr" x1="177" y1="68" x2="211" y2="68" marker-end="url(#ah3)"/>
+<line class="arr" x1="367" y1="68" x2="401" y2="68" marker-end="url(#ah3)"/>
+<line class="arr" x1="557" y1="68" x2="591" y2="68" marker-end="url(#ah3)"/>
+<text class="t-s" x="574" y="60" text-anchor="middle">yes</text>
+<line class="arr" x1="747" y1="68" x2="781" y2="68" marker-end="url(#ah3)"/>
+<path class="arr-d" d="M480 96 L480 122 L290 122 L290 98" marker-end="url(#ah3)"/>
+<text class="t-s" x="385" y="136" text-anchor="middle">no → stays in outbox, retried every 5 s and on reconnect</text>
+</svg>
+<figcaption>The outbox is drained in order, one tap at a time, so a Start never arrives after its own Done. A tap that was already applied (same <code>tap_id</code>) is acknowledged and dropped.</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>Question</th><th>Rule</th></tr>
+<tr><td>Which time is the metric?</td><td>The phone's time at the tap (<code>client_ts</code>) — it is when the facilitator actually pressed. Server time is stored beside it.</td></tr>
+<tr><td>Phone clock wrong?</td><td>If <code>client_ts</code> is more than 10 minutes from server time, server time is used and the event carries <code>clock_skew: true</code>; the dashboard shows a small marker on that batch.</td></tr>
+<tr><td>Undo while offline?</td><td>Works — Undo is appended to the outbox and cancels the queued tap locally; the server sees both and applies R5.</td></tr>
+<tr><td>Two facilitators tap the same batch?</td><td>The second call fails R3/R4 (leg already exists / already done) and the phone shows "already started by [Name]".</td></tr>
+<tr><td>Timezone</td><td>Stored as <code>timestamptz</code> (UTC); shown in Asia/Kolkata. IST has no daylight saving, so 20:00 IST is always 14:30 UTC.</td></tr>
+</table></div>
+
+<h2 id="s8"><span class="num">8</span>Security &amp; data protection</h2>
+<h3><span class="num">8.1</span>Who can sign in</h3>
+<div class="tw"><table>
+<tr><th>Layer</th><th>Mechanism</th></tr>
+<tr><td>Google prompt</td><td>Sign-in request passes <code>hd=paramfoundation.org</code> so Google shows Foundation accounts first (hint only — Google accepts one domain here).</td></tr>
+<tr><td>Sign-up gate</td><td>Database trigger on new auth users rejects any email not ending in <code>@paramfoundation.org</code> or <code>@paraminnovation.org</code>; the app shows the S1 message. <em>Verify at build: Supabase also offers a "before user created" auth hook as the alternative gate.</em></td></tr>
+<tr><td>Every query</td><td>RLS policies call <code>is_staff()</code>, which re-checks the JWT email domain, so a stray account could not read data even if it existed.</td></tr>
+<tr><td>Admin</td><td><code>profiles.role = 'admin'</code>, set at first sign-in when the email is in <code>app_settings.admin_emails</code>.</td></tr>
+</table></div>
+
+<h3><span class="num">8.2</span>Row-level security</h3>
+<div class="tw"><table>
+<tr><th>Table</th><th>Facilitator</th><th>Admin</th><th>Writes go through</th></tr>
+<tr><td><code>profiles</code></td><td>read all · update own name/photo</td><td>read all</td><td>sign-up trigger</td></tr>
+<tr><td><code>zones</code></td><td>read</td><td>read</td><td>migration</td></tr>
+<tr><td><code>slots</code></td><td>read all · insert own as <code>pending</code> · cancel own · add own break</td><td>+ approve/reject · insert/move/delete any · cover</td><td>phone · admin screen</td></tr>
+<tr><td><code>demos</code></td><td>read</td><td>+ update timetable-generated rows</td><td><code>apply_tap</code> (host) · morning job</td></tr>
+<tr><td><code>demo_departures</code></td><td>read</td><td>+ re-assign <code>demo_id</code> for orphan rows</td><td><code>apply_tap</code></td></tr>
+<tr><td><code>notify_queue</code></td><td>none</td><td>read</td><td>triggers · cron · Edge Function (service role)</td></tr>
+<tr><td><code>batches</code></td><td>read</td><td>+ update status · delete</td><td><code>apply_tap</code></td></tr>
+<tr><td><code>legs</code></td><td>read</td><td>+ update · delete</td><td><code>apply_tap</code></td></tr>
+<tr><td><code>tap_events</code></td><td>read</td><td>read</td><td><code>apply_tap</code> (append-only)</td></tr>
+<tr><td><code>push_subscriptions</code></td><td>own rows only</td><td>own rows only</td><td>phone; Edge Function reads with service role</td></tr>
+<tr><td><code>app_settings</code></td><td>read</td><td>+ update</td><td>admin screen</td></tr>
+</table></div>
+
+<h3><span class="num">8.3</span>What is stored about people</h3>
+<div class="tw"><table>
+<tr><th>About</th><th>Stored</th><th>Not stored</th></tr>
+<tr><td>Visitors</td><td>a head-count and an age band per group</td><td>names, phone numbers, photos, school names, anything identifying — nothing to protect under DPDP because nothing personal is collected</td></tr>
+<tr><td>Staff</td><td>name, email and photo from Google; which zone they held on which day; which taps they made</td><td>location, device identifiers beyond the push endpoint</td></tr>
+</table></div>
+
+<h2 id="s9"><span class="num">9</span>End of day</h2>
+<p>Two scheduled SQL functions. <code>eod_close()</code> runs at <code>30 14 * * *</code> UTC — 20:00 IST every day (harmless on a Monday: nothing is open). <code>minute_tick()</code> runs every minute and only writes rows into <code>notify_queue</code>.</p>
+<pre><code>create function eod_close() returns void language sql as $$
+  update batches
+     set status = 'incomplete', closed_reason = 'auto-close 20:00 IST'
+   where service_date = (now() at time zone 'Asia/Kolkata')::date
+     and status = 'active';
+
+  update demos
+     set status = 'incomplete'
+   where service_date = (now() at time zone 'Asia/Kolkata')::date
+     and status in ('planned', 'running');
+$$;
+select cron.schedule('sike-eod-close', '30 14 * * *', 'select eod_close()');
+
+create function minute_tick() returns void language sql as $$
+  -- 5-minute slot reminders (D11)
+  insert into notify_queue (profile_id, kind, title, body, tag)
+  select s.profile_id, 'slot_reminder',
+         coalesce(z.name, 'Demo host') || ' · ' || to_char(s.starts_at at time zone 'Asia/Kolkata', 'HH24:MI'),
+         'your slot starts in 5 minutes', 'slot-' || s.id
+    from slots s left join zones z on z.id = s.zone_id
+   where s.status = 'approved' and s.kind in ('zone', 'demo_host')
+     and s.starts_at between now() + interval '4 minutes' and now() + interval '5 minutes';
+
+  -- bookings still pending at their start time → admins (D14)
+  insert into notify_queue (profile_id, kind, title, body, tag)
+  select a.id, 'pending_booking',
+         'Pending: ' || p.full_name || ' · ' || coalesce(z.name, 'Demo host'),
+         'approve or reject', 'pend-' || s.id
+    from slots s join profiles p on p.id = s.profile_id
+         left join zones z on z.id = s.zone_id
+         cross join profiles a
+   where s.status = 'pending' and a.role = 'admin'
+     and s.starts_at between now() - interval '1 minute' and now();
+$$;
+select cron.schedule('sike-minute-tick', '* * * * *', 'select minute_tick()');
+
+-- each morning at 09:00 IST: create today's demo rows from the timetable
+select cron.schedule('sike-demos-today', '30 3 * * 2-7', 'select create_todays_demos()');</code></pre>
+<div class="tw"><table>
+<tr><th>After 20:00</th><th>Effect</th></tr>
+<tr><td>Open batches</td><td>Status Incomplete; legs kept; excluded from <code>v_zone_daily</code>; listed on S7 for the admin</td></tr>
+<tr><td>Slots</td><td>Nothing to do — every slot has its own end time; tomorrow's roster is whatever was booked and approved</td></tr>
+<tr><td>Demos</td><td>A demo never given Done is marked Incomplete; its departures stay attached</td></tr>
+<tr><td>Late tap</td><td>A tap on an Incomplete batch is refused (R8) with "this batch was closed at 20:00"</td></tr>
+<tr><td>Change the time</td><td>Admin edits <code>closing_time</code> in settings; the app re-schedules the cron entry. <code>2-7</code> in the demo job is Tuesday–Sunday; Monday is skipped.</td></tr>
+</table></div>
+
+<h2 id="s10"><span class="num">10</span>Build plan — Phase 3</h2>
+<p>Nine milestones, each ending in something you can tap. Order matters: the database rules come first so every later screen is built against the real behaviour.</p>
+<ol class="steps">
+<li><div><b>Database</b><small>Tables, seed zones, <code>apply_tap()</code> with R1–R11, <code>zone_holders()</code>, the four metric views, RLS, sign-up trigger. Tested from SQL alone with the worked example and the roster example.</small></div></li>
+<li><div><b>App shell + sign-in</b><small>Vite/React PWA, Google sign-in, domain gate, installable manifest, tab bar. Deployed to Cloudflare Pages from day one.</small></div></li>
+<li><div><b>Roster</b><small>S2 booking with day tabs, S8 admin day view with approve/reject and drag-to-move, leave and break, <code>zone_holders()</code>, "On now" strip via Realtime.</small></div></li>
+<li><div><b>Batch flow</b><small>S3, S4, S5, S3b — New batch, queue, Start sheet, Done, To demo, Undo bar; live clocks; effective count; Realtime-driven queue.</small></div></li>
+<li><div><b>Push</b><small>VAPID keys, subscription storage, <code>notify_queue</code> triggers, Edge Function <code>notify</code>, webhook, tag-replace behaviour, failure handling, slot reminders.</small></div></li>
+<li><div><b>Demo host</b><small>Timetable settings, morning demo generation, S9 with Start/Done, live attendance sum, host head-count, demo-start broadcast.</small></div></li>
+<li><div><b>Dashboard + admin</b><small>S6 from <code>v_zone_daily</code> / <code>v_batch_metrics</code> / <code>v_demo_metrics</code>, date picker; S7 incomplete list, orphan departures and settings (hours, grid, timetable).</small></div></li>
+<li><div><b>Offline outbox</b><small>IndexedDB queue, ordered drain, idempotent retry, skew flag, "already started by" handling.</small></div></li>
+<li><div><b>End of day + install guides</b><small><code>pg_cron</code> job; one-page Android and iPhone install guides for facilitators (Phase 5 hand-over).</small></div></li>
+</ol>
+
+<h2 id="s11"><span class="num">11</span>Decisions for sign-off</h2>
+<p>Design calls that were not settled in the requirements. D1–D6 and D8 stand from v0.1; D7 was changed by you; D9–D14 are new with the roster and demo. Each has a default I will build unless you change it.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Decision</th><th>Default</th><th>Alternative</th></tr>
+<tr><td>D1</td><td>Frontend stack</td><td>Vite + React + TypeScript, plain CSS</td><td>Plain HTML/JS (smaller, less safety) or SvelteKit</td></tr>
+<tr><td>D2</td><td>Who can Undo</td><td>Only the facilitator who tapped (FR-12 as written)</td><td>Anyone holding that zone</td></tr>
+<tr><td>D3</td><td>Second alert</td><td>Replaces the first on the phone (same tag)</td><td>Both stay in the notification tray</td></tr>
+<tr><td>D4</td><td>Queue depth</td><td>A zone sees batches at <em>z−1</em> only (engaging or in transit)</td><td>Also show batches two zones back, greyed</td></tr>
+<tr><td>D5</td><td>Alert sound</td><td>Default sound + vibration; user can mute in phone settings</td><td>Silent by default</td></tr>
+<tr><td>D6</td><td>Dashboard chart</td><td>Per-zone bars: ToT-in (coral) then TOE (teal), one scale</td><td>Separate TOE and ToT charts</td></tr>
+<tr><td>D7</td><td>Batches in one zone at once</td><td><strong>Any number</strong> — each has its own card and clock (changed by you, 02 Sep)</td><td>—</td></tr>
+<tr><td>D8</td><td>Age band on later zones</td><td>Shown, not editable after Intro</td><td>Editable at any zone</td></tr>
+<tr><td>D9</td><td>Leave horizon</td><td>Leave can be marked for any future date; slot booking stays within 3 days</td><td>Leave also limited to 3 days</td></tr>
+<tr><td>D10</td><td>Demo Start broadcast</td><td>Push to every current zone holder: "Demo started — expect departures"</td><td>No broadcast; zones rely on the announcement</td></tr>
+<tr><td>D11</td><td>Slot reminder</td><td>Push 5 minutes before an approved slot starts</td><td>No reminder</td></tr>
+<tr><td>D12</td><td>Departure window</td><td>"To demo" taps from 30 min before the scheduled time until Done count toward that demo</td><td>15 min · or only after the host taps Start</td></tr>
+<tr><td>D13</td><td>Fallback beyond the previous zone</td><td>Previous zone → the one before → … → admins</td><td>Previous zone only; if empty, no alert (flagged)</td></tr>
+<tr><td>D14</td><td>Booking still pending at its start</td><td>Stays pending; facilitator cannot tap; admins get a push</td><td>Auto-approves at start time</td></tr>
+</table></div>
+
+<div class="foot">
+<strong>Review.</strong> Reviewer: Rajath Singh R, AI &amp; Robotics Lab · Trigger: sign-off on D1–D14 starts Phase 3 · Next review: after M4 (batch flow) is tappable on a phone · Change log: v0.1, 02 Sep 2026, first draft · v0.2, 02 Sep 2026, time-slot roster (book → approve, breaks, leave, cover, day view), demo space (host screen, "to demo", attendance), <code>notify_queue</code>, holder resolution, D7 changed, D9–D14 added.
+</div>
+</main>
+</div>
+
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', fontFamily: '"IBM Plex Sans", sans-serif' });
+</script>
+</body>
+</html>

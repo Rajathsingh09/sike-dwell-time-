@@ -1,0 +1,10 @@
+node_modules/
+app/dist/
+app/dist-mock/
+app/shots/
+app/.env.local
+app/.env
+build/
+.supabase/
+supabase/.temp/
+*.log
