@@ -1,76 +1,126 @@
-# SIKE — Sequence · Inform · Keep time · Engage
+# SIKE · Measuring visitor dwell time
 
-Facilitator app for measuring visitor dwell time at PARSEC Whitefield without sensors.
-Facilitators hold zones in time slots and tap **Start / Done** per visitor batch; the app computes
-**TOE** (time of engagement), **ToT** (time of transition) and total dwell, and pushes alerts to the next zone.
+**SIKE was built to measure how long visitors spend at PARSEC Whitefield, with facilitators acting as checkpoints along the route.**
 
-| Doc | What |
-|---|---|
-| `docs/01-requirements.md` | Requirements v0.3 (agreed 02 Sep 2026) |
-| `docs/02-design.html` | Design v0.2 — screens, data, alert path, metric SQL, sign-off D1–D14 |
-| `docs/03-build-log.md` | Milestone log for Phase 3 — what is built and how it was verified |
-| `docs/04-deploy.md` | Deployment guide: Supabase, Google sign-in, push, Cloudflare Pages, first-run checks |
-| `docs/05-facilitator-guide.md` | One-page guide for facilitators (install + daily use) |
+At each zone, the facilitator taps **Start** on their phone when a group arrives and **Done** when it leaves. SIKE uses those timestamps to measure time in each zone and time between zones. The team can measure a visit using the phones they already carry, without installing sensors.
 
-## Layout
+**Total dwell time** runs from the first Start at Intro to the final Done at Zone 4. Each group has one timeline, even when its headcount changes.
 
+[![SIKE mobile screens showing sign-in, a live Zone 2 timer, a headcount check and the option to undo a tap.](docs/screens/screens-floor.png)](docs/screens/screens-floor.png)
+
+*Sequence · Inform · Keep time · Engage*  
+Param Foundation · AI & Robotics Lab · Mock screens
+
+[Follow a group](#follow-a-group) · [Architecture](#system-architecture) · [Try the app](#try-the-app) · [Verification](#verification) · [Project documents](#project-documents)
+
+## Follow a group
+
+The [database test](supabase/tests/m1_tests.sql) replays a visit from the design specification. A group of 24 starts at **10:02:10** in Intro and finishes Zone 4 at **10:58:05**. Here’s what happens at the handoff from Zone 1 to Zone 2.
+
+| Time | What happens | What SIKE measures |
+| --- | --- | --- |
+| 10:23:05 | The Zone 1 facilitator taps Done | The transition clock starts. |
+| 10:24:20 | The Zone 2 facilitator counts 22 people and taps Start | The gap between checkpoints was 1 min 15 sec. |
+| 10:31:00 | 12 people leave for a demonstration | Zone 3 expects 10 people. |
+| 10:33:50 | The Zone 2 facilitator taps Done | This group spent 9 min 30 sec in Zone 2. |
+
+Across Intro and four zones, the [metric views](supabase/migrations/0003_views.sql) split the group’s total dwell time into time spent in zones and time spent moving or waiting between them.
+
+| Time in zones | Time between zones | Total dwell |
+| ---: | ---: | ---: |
+| 51 min 55 sec | 4 min 00 sec | **55 min 55 sec** |
+
+[![The mock dashboard shows a 55 min 55 sec visit, green bars for time in zones and orange bars for transitions. Admin screens show staffing, batches and settings.](docs/screens/screens-dashboard-admin.png)](docs/screens/screens-dashboard-admin.png)
+
+**Reading the results.** The 55 min 55 sec describes the group’s journey. Visitors who left for the demonstration may have spent a different amount of time on the route. The taps alone can’t distinguish a queue from a slow walk or tell us whether an individual paid attention. SIKE records a headcount and an age band for each group. Staff accounts identify who logged each tap.
+
+## System architecture
+
+[![System design showing staff phones, the installed web app, Supabase authentication, PostgreSQL, Realtime and Web Push.](docs/figures/architecture.png)](docs/figures/architecture.png)
+
+| Component | Job |
+| --- | --- |
+| [React and TypeScript app](app/src/screens/MyZone.tsx) | Shows the current assignment, the active group and the groups approaching. Vite and a [service worker](app/src/sw.ts) package it as an installable web app. |
+| [IndexedDB queue](app/src/lib/outbox.ts) | Saves taps on the phone, sends them in order and retries when a connection returns. |
+| [Supabase client](app/src/lib/api.supabase.ts) | Signs staff in with Google, sends taps to PostgreSQL and listens for changes while the app is open. |
+| [PostgreSQL rules](supabase/migrations/0002_functions.sql) | Check the facilitator’s assignment and the order of zones before accepting a tap. [Access policies](supabase/migrations/0004_rls.sql) separate staff and admin permissions. |
+| [Notification service](supabase/functions/notify/index.ts) | Sends Web Push alerts to the next zone. The batch tag lets a departure update replace its earlier alert. |
+
+### What happens if the connection drops?
+
+Suppose Zone 1 taps Done and the server saves it, but the reply never reaches the phone. The phone keeps the tap pending and sends the **same tap ID** again. PostgreSQL recognises it and returns the saved result. The group leaves Zone 1 only once.
+
+The phone retries every five seconds and on reconnect. A pending badge shows what’s waiting. The zone display catches up after the server accepts the tap. If phone and server times differ by more than ten minutes under the default settings, SIKE uses server time and flags the difference. A long outage can therefore affect measured durations.
+
+<details>
+<summary>Trace a handoff from Zone 1 to Zone 2</summary>
+
+[![The same accepted tap updates open screens through Realtime and queues an alert for the next phone.](docs/figures/handoff.png)](docs/figures/handoff.png)
+
+The diagram uses a separate 18-person example. Start tells Zone 2 that a group is at Zone 1. Done changes the message to “heading to you”.
+
+</details>
+
+### Who receives the alert when shifts change?
+
+The roster assigns people to time slots. SIKE records who started each visit and who finished it, so a colleague can take over mid-visit. The demo host can also record attendance while the rest of the group continues.
+
+[![Roster, booking sheet, new group form and demonstration host screens.](docs/screens/screens-roster-demo.png)](docs/screens/screens-roster-demo.png)
+
+<details>
+<summary>See the rotation plan and the dark mode screen</summary>
+
+[![A sample day with rotation, breaks, pending bookings and cover for an absent colleague.](docs/figures/roster.png)](docs/figures/roster.png)
+
+[Open My Zone in dark mode](docs/screens/s3-myzone-dark.png)
+
+</details>
+
+## Try the app
+
+Use Node.js 22.12+ and npm. Training mode uses [sample groups](app/src/lib/api.mock.ts) in memory and needs no Supabase account or API keys.
+
+```sh
+cd app
+npm ci
 ```
-supabase/
-  migrations/      five files applied in name order: schema · functions (apply_tap, zone_holders, triggers, jobs) · views · RLS · cron
-  functions/       notify/ — Edge Function that sends Web Push from notify_queue
-  tests/           local_harness.sql · m1_tests.sql · run_local.sh
-app/               Vite + React + TypeScript PWA — src/screens (S1–S9), src/lib (api, outbox, push, taps), src/sw.ts
-                   npm run dev · npm run dev:mock (no backend) · npm run build · npm test
-docs/              specifications and build log
+
+**Windows PowerShell**
+
+```powershell
+$env:VITE_MOCK = "1"
+npm run dev
 ```
 
-## Database (M1) — how to apply
+**macOS or Linux**
 
-1. Create a Supabase project (region: `ap-south-1`, Mumbai, is the closest).
-2. Link the project (the CLI runs through `npx`, nothing to install): `npx supabase login` → `npx supabase link --project-ref <ref>`.
-3. Apply the migrations: `npx supabase db push` (a second run prints "Remote database is up to date" — that is success).
-4. Set the admin emails (this is the only setting that has no safe default):
-
-   ```sql
-   update app_settings set value = '["<admin-1>@paramfoundation.org","<admin-2>@paramfoundation.org"]'
-    where key = 'admin_emails';
-   ```
-
-   Everything else (hours 09:00–20:00, 1-hour grid, 3-day booking horizon, age bands, demo timetable,
-   20:00 auto-close) is seeded and editable from the admin screen later.
-5. Enable **Google** under Authentication → Providers (client ID and secret from a Google Cloud OAuth client
-   whose authorised redirect URI is `https://<ref>.supabase.co/auth/v1/callback`).
-
-`pg_cron` is enabled by migration 5 (Supabase has the extension available). Three jobs are scheduled:
-`sike-eod-close` 14:30 UTC (= 20:00 IST), `sike-minute-tick` every minute, `sike-demos-today` 03:30 UTC Tue–Sun.
-
-## Running the database tests locally
-
-Needs a local PostgreSQL 15+ (no Supabase required — `tests/local_harness.sql` stands in for `auth.*`).
-
-```bash
-PGHOST=localhost PGPORT=5432 PGUSER=postgres supabase/tests/run_local.sh
+```sh
+npm run dev:mock
 ```
 
-The script creates a throwaway database, applies the harness and all migrations, replays the worked example
-from the design (batch 02SEP-07: ΣTOE 51:55 + ΣToT 04:00 = total dwell 55:55, 12 visitors leaving for the
-11:00 demo) and the roster example (rotation, break, leave, cover, pending booking), then checks rules R1–R11,
-the alert queue, Undo, end-of-day close, reminders and RLS. It ends with `M1 TESTS PASSED`.
+Open the local address printed by Vite and append `/zone?as=c`. Tap **Done**, then **Undo** within 60 seconds. Try `/zone?as=a` to create a group at Intro or `/dashboard?as=admin` to inspect the sample timings. In PowerShell, clear the training setting with `Remove-Item Env:VITE_MOCK` before building for a real backend.
 
-## Rules the database enforces (summary)
+## Verification
 
-| Rule | Meaning |
-|---|---|
-| R1 | You can tap in a zone only while you hold it — approved slot now, automatic cover, or admin |
-| R2 | Intro creates the batch: head-count 1–200, age band from settings, code `DDMMM-NN` |
-| R3 | Start at zone *p* needs zone *p−1* Done; count pre-fills with the previous effective count |
-| R4 | Done needs a running leg; Done at Zone 4 completes the batch |
-| R5 | Undo: your own latest tap, within 60 s, and only if the batch has not moved on |
-| R6 | Same `tap_id` twice → same result, no double write (offline retries are safe) |
-| R7 | Metric time = phone time unless >10 min from server time (then server time + `skew` flag) |
-| R8 | Taps on a closed batch are refused |
-| R9 | "To demo" needs a running leg and 1 ≤ n ≤ effective count; resolves to the demo whose window is open |
-| R10 | Demo Start/Done need an approved demo-host slot now; Start broadcasts to every zone holder |
-| R11 | A leg keeps both `started_by` and `done_by`, so a slot handover mid-batch needs nothing special |
+| Check | Result |
+| --- | --- |
+| [Database suite](supabase/tests/m1_tests.sql) | 79 checks passed on local PostgreSQL 16, including duplicate taps, zone order, staffing, permissions and timing. |
+| [Time helpers](app/src/lib/__tests__/time.test.ts) | 7 tests passed, covering durations, time zones, service dates and the booking grid. |
+| App | TypeScript, mock build and production build passed. The mock walkthrough covered Done, Undo, the Start form, roster and dashboard. |
+| Offline recovery | In a browser simulation, two taps survived an interrupted connection. The restored queue sent Start before Done. |
+| Live services | Google sign-in, hosted Realtime, scheduled jobs and push delivery on physical phones still need end-to-end verification. |
 
-Data protection: no visitor personal data is stored — head-counts and an age band per group only.
+Run `npm test` and `npm run build` from `app/`. For the database checks, use [the local test runner](supabase/tests/run_local.sh) from the project root against a disposable PostgreSQL installation. Its [test harness](supabase/tests/local_harness.sql) substitutes for Supabase authentication.
+
+## Project documents
+
+| Document | What it covers |
+| --- | --- |
+| [Facilitator guide](docs/05-facilitator-guide.md) | Install the app, book a zone and hand a group to the next facilitator. |
+| [Requirements](docs/01-requirements.md) | Definitions, scope, roles and open decisions. |
+| [Design specification](docs/02-design.html) | Screen layouts, worked examples and the original diagrams. Download the HTML file and open it in a browser. |
+| [Build log](docs/03-build-log.md) | How the implementation changed during development and which rollout checks remain. |
+| [Deployment guide](docs/04-deploy.md) | Configure Supabase, Google sign-in, Web Push and Cloudflare Pages. |
+| [Database and rules](docs/06-database.md) | Apply the schema, run the SQL checks and review all eleven rules. |
+
+The timing example follows the SQL test, which schedules the demo for 11 AM. The earlier design uses 11:30 AM. Both illustrate a group splitting during its visit.

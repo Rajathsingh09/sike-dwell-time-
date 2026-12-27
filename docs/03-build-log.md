@@ -46,7 +46,7 @@ Supabase project + `npx supabase db push` + `admin_emails` · Google OAuth clien
 
 | Step | Status | Date | Notes |
 |---|---|---|---|
-| 1 Supabase project | **Done** | 02 Sep 2026 | project ref `dtfcljjsnbzpwunghzud` · PostgreSQL 17.6 · migrations 0001–0005 applied · 3 cron jobs listed · `admin_emails` set |
+| 1 Supabase project | **Done** | 02 Sep 2026 | PostgreSQL 17.6 · migrations 0001–0005 applied · 3 cron jobs listed · `admin_emails` set |
 | 2 Google sign-in | **Done** | 02 Sep 2026 | OAuth client (Internal audience) · Google provider enabled · Site URL still `http://localhost:5173` until Step 4 gives the Pages URL |
 | 3 Push | **Done** | 04 Sep 2026 | `notify` deployed · VAPID secrets set · `sike-notify` webhook (Insert on `notify_queue`) · public key in `app/.env.local` |
 | 4 GitHub + Cloudflare Pages | pending | | IRIA GitHub account · root `app` · `npm run build` · `dist` · three env vars |
